@@ -10,7 +10,7 @@ class RemoteRunnersPage(BasePage):
         return self
 
     def expect_table_page_to_be_visible(self) -> "RemoteRunnersPage":
-        expect(self.page.locator(".remote-runners-table-title h1")).to_contain_text(
+        expect(self.page.locator(".remote-runners-table-toolbar h1")).to_contain_text(
             "Digital.ai Release runners"
         )
         expect(self.page.locator("table.dot-table")).to_be_visible()

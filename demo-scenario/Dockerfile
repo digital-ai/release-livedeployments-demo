@@ -2,11 +2,11 @@ FROM alpine:3.7
 
 RUN apk add --no-cache curl
 
-RUN curl --fail-early -o /usr/local/bin/xl https://s3.amazonaws.com/xl-cli/bin/24.1.0/linux-amd64/xl && \
+RUN curl -fsSL -o /usr/local/bin/xl https://dist.xebialabs.com/public/xl-cli/26.3.3/linux-amd64/xl && \
     chmod +x /usr/local/bin/xl
 
-RUN curl --fail-early -o /usr/local/bin/wait-for https://raw.githubusercontent.com/eficode/wait-for/master/wait-for && \
-    chmod +x /usr/local/bin/wait-for
+# Vendored eficode/wait-for v2.2.4 (MIT) so it is never fetched from master at build time
+COPY --chmod=755 wait-for /usr/local/bin/wait-for
 
 RUN mkdir /.xebialabs
 RUN chmod 777 /.xebialabs

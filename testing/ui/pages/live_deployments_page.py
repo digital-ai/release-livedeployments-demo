@@ -7,9 +7,7 @@ from pages.base_page import BasePage
 
 class LiveDeploymentsPage(BasePage):
     def open(self, folder_id: str) -> "LiveDeploymentsPage":
-        self.page.goto(
-            f"./#/folders/{folder_id}/application-pipelines/external-deployments"
-        )
+        self.page.goto(f"./#/folders/{folder_id}/live-deployments")
         expect(self.page.locator(".external-deployments-table")).to_be_visible()
         self.wait_for_live_deployments_loaded()
         return self

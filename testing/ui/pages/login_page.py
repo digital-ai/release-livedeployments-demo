@@ -52,10 +52,12 @@ class LoginPage(BasePage):
             return False
 
     def _close_pendo_modal_window(self) -> None:
-        self.page.wait_for_timeout(1000)
-        close_button = self.page.locator("._pendo-close-guide")
-        if close_button.count() > 0:
-            close_button.click()
+        # Pendo guides load async from the internet, so a one-shot check after login misses late ones.
+        # The handler closes a guide whenever it shows up before any later action or assertion.
+        self.page.add_locator_handler(
+            self.page.locator("._pendo-close-guide"),
+            lambda close_button: close_button.click(),
+        )
 
     def expect_to_be_logged(self, username: str) -> None:
         tooltip = self.page.locator("top-toolbar .avatar-wrapper span.dot-tooltip")

@@ -1,4 +1,4 @@
-FROM xebialabs/release-runner:26.1.4-628.130
+FROM xebialabs/release-runner:26.3.3-1115.800
 
 USER root
 
